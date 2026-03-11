@@ -1,0 +1,32 @@
+{
+    "manifest_version": 3,
+    "name": "Netflix Language Learner",
+    "version": "1.0.0",
+    "description": "Interactive language learning on Netflix",
+    "action": {
+        "default_popup": "index.html"
+    },
+    "background": {
+        "service_worker": "src/background.ts",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.netflix.com/*"
+            ],
+            "js": [
+                "src/content.tsx"
+            ]
+        }
+    ],
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting",
+        "downloads"
+    ],
+    "host_permissions": [
+        "*://*.netflix.com/*"
+    ]
+}
